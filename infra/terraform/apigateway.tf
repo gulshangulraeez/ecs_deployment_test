@@ -1,4 +1,4 @@
-﻿resource "aws_apigatewayv2_vpc_link" "main" {
+resource "aws_apigatewayv2_vpc_link" "main" {
   name               = "${var.project_name}-vpc-link"
   security_group_ids = [aws_security_group.apigw_vpc_link.id]
   subnet_ids         = aws_subnet.private[*].id

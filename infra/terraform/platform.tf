@@ -1,4 +1,4 @@
-﻿resource "aws_ecr_repository" "service" {
+resource "aws_ecr_repository" "service" {
   for_each = toset(local.service_names)
 
   name                 = "${var.project_name}-${each.key}"

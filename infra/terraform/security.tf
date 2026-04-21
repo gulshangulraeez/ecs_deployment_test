@@ -1,4 +1,4 @@
-﻿resource "aws_security_group" "public_alb" {
+resource "aws_security_group" "public_alb" {
   name        = "${var.project_name}-public-alb-sg"
   description = "Allows HTTP traffic to the public ALB."
   vpc_id      = aws_vpc.main.id

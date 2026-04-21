@@ -1,4 +1,4 @@
-﻿output "frontend_url" {
+output "frontend_url" {
   description = "Public URL for the Next.js storefront behind the ALB."
   value       = "http://${aws_lb.frontend.dns_name}"
 }

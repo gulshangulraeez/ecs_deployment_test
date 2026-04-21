@@ -1,4 +1,4 @@
-﻿variable "aws_region" {
+variable "aws_region" {
   description = "AWS region for the demo stack."
   type        = string
   default     = "us-east-1"

@@ -1,4 +1,4 @@
-﻿locals {
+locals {
   database_url = "postgres://${var.db_username}:${var.db_password}@${aws_db_instance.postgres.address}:5432/${var.db_name}"
   redis_url    = "redis://${aws_elasticache_cluster.redis.cache_nodes[0].address}:6379"
 
@@ -227,8 +227,8 @@ resource "aws_ecs_service" "service" {
   deployment_minimum_healthy_percent = 0
 
   network_configuration {
-    subnets = aws_subnet.private[*].id
-    security_groups = each.key == "frontend" ? [aws_security_group.frontend_service.id] : [aws_security_group.services.id]
+    subnets          = aws_subnet.private[*].id
+    security_groups  = each.key == "frontend" ? [aws_security_group.frontend_service.id] : [aws_security_group.services.id]
     assign_public_ip = false
   }
 
